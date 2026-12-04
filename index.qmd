@@ -18,3 +18,5 @@ and full-resolution versions of figures presented in the thesis.
 | [Figure 2.1](nmds.qmd) | Interactive three-dimensional NMDS ordination |
 | [Figure 2.2](occurrence.qmd) | Occurrence model environmental response heatmap |
 | [Figure 2.3](abundance.qmd) | Abundance model environmental response heatmap |
+| [Figure 2.4](omega_occurrence.qmd) | Occurrence model residual association matrices |
+| [Figure 2.5](omega_abundance.qmd) | Abundance model residual association matrices |

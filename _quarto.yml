@@ -6,6 +6,8 @@ project:
     - nmds.qmd
     - occurrence.qmd
     - abundance.qmd
+    - omega_occurrence.qmd
+    - omega_abundance.qmd
   resources:
     - "figures/**"
 
@@ -31,6 +33,10 @@ website:
             text: "Figure 2.2 - Occurrence heatmap"
           - href: abundance.qmd
             text: "Figure 2.3 - Abundance heatmap"
+          - href: omega_occurrence.qmd
+            text: "Figure 2.4 - Occurrence residual associations"
+          - href: omega_abundance.qmd
+            text: "Figure 2.5 - Abundance residual associations"
 
   page-navigation: true
   back-to-top-navigation: true
