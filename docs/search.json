@@ -1,0 +1,58 @@
+[
+  {
+    "objectID": "abundance.html",
+    "href": "abundance.html",
+    "title": "Supplementary Electronic Figure 2.3",
+    "section": "",
+    "text": "Corresponding thesis figure: Figure 2.16.\nTaxon-specific environmental responses and cluster membership from the abundance HMSC model. Heatmap colours represent the estimated Beta coefficients, with red indicating positive associations and blue indicating negative associations.\nAsterisks identify responses with strong posterior support for their direction.\nClusters are numbered 1–5 from top to bottom.\nParameters exhibiting poorer convergence are documented in the thesis appendix.\nOpen full-resolution figure for zooming\n\n\n\n\n Back to top",
+    "crumbs": [
+      "Contents",
+      "Chapter 2: Macroinvertebrates",
+      "Figure 2.3 - Abundance heatmap"
+    ]
+  },
+  {
+    "objectID": "nmds.html",
+    "href": "nmds.html",
+    "title": "Supplementary Electronic Figure 2.1",
+    "section": "",
+    "text": "Corresponding thesis figure: Figure 2.8.\nNon-metric multidimensional scaling ordination of macroinvertebrate communities based on Bray-Curtis dissimilarities of Hellinger-transformed abundance data (three-dimensional stress = 0.180).\nUse the mouse to rotate the ordination, zoom in and out, and select individual environmental predictors using the legend.\nOpen interactive figure in full screen\n\n\n\n\n\n Back to top",
+    "crumbs": [
+      "Contents",
+      "Chapter 2: Macroinvertebrates",
+      "Figure 2.1 - Interactive NMDS"
+    ]
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Electronic Supplementary Material",
+    "section": "",
+    "text": "This website provides electronic supplementary material accompanying the PhD thesis investigating the landscape-scale biodiversity benefits of Sustainable Urban Drainage Systems in Scotland.\nThe supplementary figures provide interactive visualisations and full-resolution versions of figures presented in the thesis.",
+    "crumbs": [
+      "Contents"
+    ]
+  },
+  {
+    "objectID": "index.html#chapter-2-macroinvertebrate-communities",
+    "href": "index.html#chapter-2-macroinvertebrate-communities",
+    "title": "Electronic Supplementary Material",
+    "section": "Chapter 2: Macroinvertebrate Communities",
+    "text": "Chapter 2: Macroinvertebrate Communities\n\n\n\nSupplementary figure\nDescription\n\n\n\n\nFigure 2.1\nInteractive three-dimensional NMDS ordination\n\n\nFigure 2.2\nOccurrence model environmental response heatmap\n\n\nFigure 2.3\nAbundance model environmental response heatmap",
+    "crumbs": [
+      "Contents"
+    ]
+  },
+  {
+    "objectID": "occurrence.html",
+    "href": "occurrence.html",
+    "title": "Supplementary Electronic Figure 2.2",
+    "section": "",
+    "text": "Corresponding thesis figure: Figure 2.15.\nTaxon-specific environmental responses and cluster membership from the occurrence HMSC model. Heatmap colours represent the estimated Beta coefficients, with red indicating positive associations and blue indicating negative associations.\nAsterisks identify responses with strong posterior support for their direction.\nClusters are numbered 1–9 from top to bottom.\nOpen full-resolution figure for zooming\n\n\n\n\n Back to top",
+    "crumbs": [
+      "Contents",
+      "Chapter 2: Macroinvertebrates",
+      "Figure 2.2 - Occurrence heatmap"
+    ]
+  }
+]

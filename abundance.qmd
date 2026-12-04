@@ -1,0 +1,25 @@
+---
+title: "Supplementary Electronic Figure 2.3"
+subtitle: "Abundance model environmental responses"
+page-layout: full
+---
+
+**Corresponding thesis figure:** Figure 2.16.
+
+Taxon-specific environmental responses and cluster
+membership from the abundance HMSC model.
+Heatmap colours represent the estimated Beta coefficients,
+with red indicating positive associations and blue
+indicating negative associations.
+
+Asterisks identify responses with strong posterior
+support for their direction.
+
+Clusters are numbered 1–5 from top to bottom.
+
+Parameters exhibiting poorer convergence are documented
+in the thesis appendix.
+
+[Open full-resolution figure for zooming](figures/Heatmap_abundance_final.svg){target="_blank"}
+
+![](figures/Heatmap_abundance_final.svg){width=100%}

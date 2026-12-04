@@ -1,0 +1,22 @@
+---
+title: "Supplementary Electronic Figure 2.2"
+subtitle: "Occurrence model environmental responses"
+page-layout: full
+---
+
+**Corresponding thesis figure:** Figure 2.15.
+
+Taxon-specific environmental responses and cluster
+membership from the occurrence HMSC model.
+Heatmap colours represent the estimated Beta coefficients,
+with red indicating positive associations and blue
+indicating negative associations.
+
+Asterisks identify responses with strong posterior
+support for their direction.
+
+Clusters are numbered 1–9 from top to bottom.
+
+[Open full-resolution figure for zooming](figures/Heatmap_occurrence_final.svg){target="_blank"}
+
+![](figures/Heatmap_occurrence_final.svg){width=100%}

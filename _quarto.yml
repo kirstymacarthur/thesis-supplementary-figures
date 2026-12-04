@@ -1,0 +1,41 @@
+project:
+  type: website
+  output-dir: docs
+  render:
+    - index.qmd
+    - nmds.qmd
+    - occurrence.qmd
+    - abundance.qmd
+  resources:
+    - "figures/**"
+
+website:
+  title: "Thesis Electronic Supplementary Material"
+
+  navbar:
+    left:
+      - href: index.qmd
+        text: Contents
+
+  sidebar:
+    style: docked
+    search: true
+    contents:
+      - href: index.qmd
+        text: Contents
+      - section: "Chapter 2: Macroinvertebrates"
+        contents:
+          - href: nmds.qmd
+            text: "Figure 2.1 - Interactive NMDS"
+          - href: occurrence.qmd
+            text: "Figure 2.2 - Occurrence heatmap"
+          - href: abundance.qmd
+            text: "Figure 2.3 - Abundance heatmap"
+
+  page-navigation: true
+  back-to-top-navigation: true
+
+format:
+  html:
+    theme: cosmo
+    toc: false
