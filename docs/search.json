@@ -1,10 +1,46 @@
 [
   {
+    "objectID": "omega_abundance.html",
+    "href": "omega_abundance.html",
+    "title": "Supplementary Electronic Figure 2.5",
+    "section": "",
+    "text": "Corresponding thesis figure: Figure 2.19.\nResidual species associations (Omega) estimated using the abundance HMSC model, after accounting for the modelled environmental predictors and stickleback presence.\nOf the 4,753 possible unique taxon pairings, 143 (3.01%) exhibited residual associations with strong posterior support, comprising 118 positive and 25 negative associations.\nRed cells indicate positive residual associations and blue cells indicate negative residual associations. Colour intensity represents the magnitude of the posterior mean association coefficient.\nIn the focused matrix, only associations with a posterior probability of a positive association greater than 0.95 or less than 0.05 are displayed in colour. Unsupported associations are masked to white.\nThe full matrix displays all posterior mean association coefficients, irrespective of posterior support. Coloured cells in this matrix therefore do not necessarily represent associations with strong posterior support.\nGrey cells along the diagonal represent excluded self-associations in both matrices.\nResidual associations do not necessarily represent direct biotic interactions.",
+    "crumbs": [
+      "Contents",
+      "Chapter 2: Macroinvertebrates",
+      "Figure 2.5 - Abundance residual associations"
+    ]
+  },
+  {
+    "objectID": "omega_abundance.html#focused-residual-association-matrix",
+    "href": "omega_abundance.html#focused-residual-association-matrix",
+    "title": "Supplementary Electronic Figure 2.5",
+    "section": "Focused residual association matrix",
+    "text": "Focused residual association matrix\nThe matrix includes only taxa exhibiting at least one residual association with strong posterior support.\nOpen full-resolution focused matrix",
+    "crumbs": [
+      "Contents",
+      "Chapter 2: Macroinvertebrates",
+      "Figure 2.5 - Abundance residual associations"
+    ]
+  },
+  {
+    "objectID": "omega_abundance.html#full-residual-association-matrix",
+    "href": "omega_abundance.html#full-residual-association-matrix",
+    "title": "Supplementary Electronic Figure 2.5",
+    "section": "Full residual association matrix",
+    "text": "Full residual association matrix\nThe complete residual association matrix for all 98 taxa included in the abundance model.\nOpen full-resolution complete matrix",
+    "crumbs": [
+      "Contents",
+      "Chapter 2: Macroinvertebrates",
+      "Figure 2.5 - Abundance residual associations"
+    ]
+  },
+  {
     "objectID": "abundance.html",
     "href": "abundance.html",
     "title": "Supplementary Electronic Figure 2.3",
     "section": "",
-    "text": "Corresponding thesis figure: Figure 2.16.\nTaxon-specific environmental responses and cluster membership from the abundance HMSC model. Heatmap colours represent the estimated Beta coefficients, with red indicating positive associations and blue indicating negative associations.\nAsterisks identify responses with strong posterior support for their direction.\nClusters are numbered 1–5 from top to bottom.\nParameters exhibiting poorer convergence are documented in the thesis appendix.\nOpen full-resolution figure for zooming\n\n\n\n\n Back to top",
+    "text": "Corresponding thesis figure: Figure 2.16.\nTaxon-specific environmental responses and cluster membership from the abundance HMSC model. Heatmap colours represent the estimated Beta coefficients, with red indicating positive associations and blue indicating negative associations.\nAsterisks identify responses with strong posterior support for their direction.\nClusters are numbered 1–5 from top to bottom.\nParameters exhibiting poorer convergence are documented in the thesis appendix.\nOpen full-resolution figure for zooming\n\n\n\n\n\n\n Back to top",
     "crumbs": [
       "Contents",
       "Chapter 2: Macroinvertebrates",
@@ -48,7 +84,7 @@
     "href": "occurrence.html",
     "title": "Supplementary Electronic Figure 2.2",
     "section": "",
-    "text": "Corresponding thesis figure: Figure 2.15.\nTaxon-specific environmental responses and cluster membership from the occurrence HMSC model. Heatmap colours represent the estimated Beta coefficients, with red indicating positive associations and blue indicating negative associations.\nAsterisks identify responses with strong posterior support for their direction.\nClusters are numbered 1–9 from top to bottom.\nOpen full-resolution figure for zooming\n\n\n\n\n Back to top",
+    "text": "Corresponding thesis figure: Figure 2.15.\nTaxon-specific environmental responses and cluster membership from the occurrence HMSC model. Heatmap colours represent the estimated Beta coefficients, with red indicating positive associations and blue indicating negative associations.\nAsterisks identify responses with strong posterior support for their direction.\nClusters are numbered 1–9 from top to bottom.\nOpen full-resolution figure for zooming\n\n\n\n\n\n\n Back to top",
     "crumbs": [
       "Contents",
       "Chapter 2: Macroinvertebrates",
@@ -56,47 +92,11 @@
     ]
   },
   {
-    "objectID": "omega_abundance.html",
-    "href": "omega_abundance.html",
-    "title": "Supplementary Electronic Figure 2.5",
-    "section": "",
-    "text": "Corresponding thesis figure: Figure 2.19.\nResidual species associations (Omega) estimated using the abundance HMSC model, after accounting for the modelled environmental predictors and stickleback presence.\nOf the 4,753 possible unique taxon pairings, 143 (3.01%) exhibited residual associations with strong posterior support, comprising 118 positive and 25 negative associations.\nRed cells indicate positive residual associations and blue cells indicate negative residual associations. Colour intensity represents the magnitude of the posterior mean association coefficient.\nOnly associations with a posterior probability of a positive association greater than 0.95 or less than 0.05 are displayed in colour. White cells represent associations without strong posterior support, while grey cells along the diagonal represent excluded self-associations.\nResidual associations do not necessarily represent direct biotic interactions.",
-    "crumbs": [
-      "Contents",
-      "Chapter 2: Macroinvertebrates",
-      "Figure 2.5 - Abundance residual associations"
-    ]
-  },
-  {
-    "objectID": "omega_abundance.html#focused-residual-association-matrix",
-    "href": "omega_abundance.html#focused-residual-association-matrix",
-    "title": "Supplementary Electronic Figure 2.5",
-    "section": "Focused residual association matrix",
-    "text": "Focused residual association matrix\nThe matrix includes only taxa exhibiting at least one residual association with strong posterior support.\nOpen full-resolution focused matrix",
-    "crumbs": [
-      "Contents",
-      "Chapter 2: Macroinvertebrates",
-      "Figure 2.5 - Abundance residual associations"
-    ]
-  },
-  {
-    "objectID": "omega_abundance.html#full-residual-association-matrix",
-    "href": "omega_abundance.html#full-residual-association-matrix",
-    "title": "Supplementary Electronic Figure 2.5",
-    "section": "Full residual association matrix",
-    "text": "Full residual association matrix\nThe complete residual association matrix for all 98 taxa included in the abundance model.\nOpen full-resolution complete matrix",
-    "crumbs": [
-      "Contents",
-      "Chapter 2: Macroinvertebrates",
-      "Figure 2.5 - Abundance residual associations"
-    ]
-  },
-  {
     "objectID": "omega_occurrence.html",
     "href": "omega_occurrence.html",
     "title": "Supplementary Electronic Figure 2.4",
     "section": "",
-    "text": "Corresponding thesis figure: Figure 2.18.\nResidual species associations (Omega) estimated using the occurrence HMSC model, after accounting for the modelled environmental predictors and stickleback presence.\nOf the 12,246 possible unique taxon pairings, 519 (4.24%) exhibited residual associations with strong posterior support, comprising 342 positive and 177 negative associations.\nRed cells indicate positive residual associations and blue cells indicate negative residual associations. Colour intensity represents the magnitude of the posterior mean association coefficient.\nOnly associations with a posterior probability of a positive association greater than 0.95 or less than 0.05 are displayed in colour. White cells represent associations without strong posterior support, while grey cells along the diagonal represent excluded self-associations.\nResidual associations do not necessarily represent direct biotic interactions.",
+    "text": "Corresponding thesis figure: Figure 2.18.\nResidual species associations (Omega) estimated using the occurrence HMSC model, after accounting for the modelled environmental predictors and stickleback presence.\nOf the 12,246 possible unique taxon pairings, 519 (4.24%) exhibited residual associations with strong posterior support, comprising 342 positive and 177 negative associations.\nRed cells indicate positive residual associations and blue cells indicate negative residual associations. Colour intensity represents the magnitude of the posterior mean association coefficient.\nIn the focused matrix, only associations with a posterior probability of a positive association greater than 0.95 or less than 0.05 are displayed in colour. Unsupported associations are masked to white.\nThe full matrix displays all posterior mean association coefficients, irrespective of posterior support. Coloured cells in this matrix therefore do not necessarily represent associations with strong posterior support.\nGrey cells along the diagonal represent excluded self-associations in both matrices.\nResidual associations do not necessarily represent direct biotic interactions.",
     "crumbs": [
       "Contents",
       "Chapter 2: Macroinvertebrates",

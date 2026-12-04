@@ -20,11 +20,18 @@ blue cells indicate negative residual associations.
 Colour intensity represents the magnitude of the posterior
 mean association coefficient.
 
-Only associations with a posterior probability of a
-positive association greater than 0.95 or less than 0.05
-are displayed in colour. White cells represent associations
-without strong posterior support, while grey cells along
-the diagonal represent excluded self-associations.
+In the focused matrix, only associations with a posterior
+probability of a positive association greater than 0.95
+or less than 0.05 are displayed in colour. Unsupported
+associations are masked to white.
+
+The full matrix displays all posterior mean association
+coefficients, irrespective of posterior support.
+Coloured cells in this matrix therefore do not necessarily
+represent associations with strong posterior support.
+
+Grey cells along the diagonal represent excluded
+self-associations in both matrices.
 
 Residual associations do not necessarily represent direct
 biotic interactions.
@@ -36,7 +43,9 @@ residual association with strong posterior support.
 
 [Open full-resolution focused matrix](figures/Omega_abundance_focused.svg){target="_blank"}
 
+::: {.heatmap-viewer}
 ![](figures/Omega_abundance_focused.svg){width=100%}
+:::
 
 ## Full residual association matrix
 
@@ -45,4 +54,6 @@ taxa included in the abundance model.
 
 [Open full-resolution complete matrix](figures/Omega_abundance_full.svg){target="_blank"}
 
+::: {.heatmap-viewer}
 ![](figures/Omega_abundance_full.svg){width=100%}
+:::

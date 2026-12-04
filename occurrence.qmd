@@ -19,4 +19,6 @@ Clusters are numbered 1–9 from top to bottom.
 
 [Open full-resolution figure for zooming](figures/Heatmap_occurrence_final.svg){target="_blank"}
 
+::: {.heatmap-viewer}
 ![](figures/Heatmap_occurrence_final.svg){width=100%}
+:::

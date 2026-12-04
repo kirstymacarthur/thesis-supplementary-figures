@@ -45,3 +45,5 @@ format:
   html:
     theme: cosmo
     toc: false
+    include-after-body:
+      - file: heatmap-zoom.html

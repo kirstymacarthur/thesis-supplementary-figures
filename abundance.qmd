@@ -22,4 +22,6 @@ in the thesis appendix.
 
 [Open full-resolution figure for zooming](figures/Heatmap_abundance_final.svg){target="_blank"}
 
+::: {.heatmap-viewer}
 ![](figures/Heatmap_abundance_final.svg){width=100%}
+:::

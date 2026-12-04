@@ -158,6 +158,18 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text">Figure 2.3 - Abundance heatmap</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./omega_occurrence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Figure 2.4 - Occurrence residual associations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./omega_abundance.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Figure 2.5 - Abundance residual associations</span></a>
+  </div>
+</li>
       </ul>
   </li>
     </ul>
@@ -611,6 +623,1029 @@ ul.task-list li input[type="checkbox"] {
   </div>
 </nav>
 </div> <!-- /content -->
+<style>
+
+/* Heatmap viewer layout */
+
+
+
+.heatmap-viewer {
+
+  margin: 20px 0 30px;
+
+}
+
+
+
+.heatmap-toolbar {
+
+  display: flex;
+
+  align-items: center;
+
+  flex-wrap: wrap;
+
+  gap: 8px;
+
+  margin-bottom: 10px;
+
+}
+
+
+
+.heatmap-toolbar button {
+
+  padding: 7px 14px;
+
+  border: 1px solid #aaaaaa;
+
+  border-radius: 4px;
+
+  background: #f5f5f5;
+
+  color: #333333;
+
+  cursor: pointer;
+
+}
+
+
+
+.heatmap-toolbar button:hover {
+
+  background: #e0e0e0;
+
+}
+
+
+
+.heatmap-toolbar button:disabled {
+
+  opacity: 0.4;
+
+  cursor: default;
+
+}
+
+
+
+.heatmap-hint {
+
+  font-size: 0.85rem;
+
+  color: #666666;
+
+  margin-bottom: 8px;
+
+}
+
+
+
+/* Image viewing area */
+
+
+
+.heatmap-viewport {
+
+  position: relative;
+
+  width: 100%;
+
+  height: clamp(280px, 75vh, 900px);
+
+  overflow: hidden;
+
+  border: 1px solid #dddddd;
+
+  background: white;
+
+  cursor: zoom-in;
+
+  touch-action: auto;
+
+}
+
+
+
+.heatmap-viewport.active {
+
+  cursor: grab;
+
+  touch-action: none;
+
+  outline: 2px solid #888888;
+
+}
+
+
+
+.heatmap-viewport.dragging {
+
+  cursor: grabbing;
+
+}
+
+
+
+.heatmap-viewport img {
+
+  position: absolute;
+
+  display: block;
+
+  max-width: none !important;
+
+  max-height: none !important;
+
+  margin: 0 !important;
+
+  user-select: none;
+
+  -webkit-user-select: none;
+
+  -webkit-user-drag: none;
+
+  pointer-events: none;
+
+}
+
+
+
+/* Full-screen viewer */
+
+
+
+.heatmap-viewer:fullscreen,
+
+.heatmap-viewer.heatmap-expanded {
+
+  background: white;
+
+  padding: 15px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  box-sizing: border-box;
+
+  margin: 0;
+
+}
+
+
+
+.heatmap-viewer.heatmap-expanded {
+
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 99999;
+
+}
+
+
+
+.heatmap-viewer:fullscreen .heatmap-viewport,
+
+.heatmap-viewer.heatmap-expanded .heatmap-viewport {
+
+  flex: 1;
+
+  height: auto;
+
+  min-height: 0;
+
+}
+
+
+
+body.heatmap-fullscreen-open {
+
+  overflow: hidden;
+
+}
+
+</style>
+
+
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+
+
+  document.querySelectorAll(".heatmap-viewer").forEach(function (viewer) {
+
+
+
+    const img = viewer.querySelector("img");
+
+    if (!img) return;
+
+
+
+    // Viewer state
+
+    let zoom = 1;
+
+    let x = 0;
+
+    let y = 0;
+
+    let baseWidth = 0;
+
+    let baseHeight = 0;
+
+    let active = false;
+
+
+
+    const pointers = new Map();
+
+
+
+    // Toolbar
+
+    const toolbar = document.createElement("div");
+
+    toolbar.className = "heatmap-toolbar";
+
+
+
+    toolbar.innerHTML = `
+
+      <button type="button" aria-label="Zoom out">−</button>
+
+      <span>100%</span>
+
+      <button type="button" aria-label="Zoom in">+</button>
+
+      <button type="button">Reset view</button>
+
+      <button type="button">Full screen</button>
+
+      <button type="button">Interact</button>
+
+    `;
+
+
+
+    const buttons = toolbar.querySelectorAll("button");
+
+    const zoomLabel = toolbar.querySelector("span");
+
+
+
+    const hint = document.createElement("div");
+
+    hint.className = "heatmap-hint";
+
+
+
+    // Image viewport
+
+    const viewport = document.createElement("div");
+
+    viewport.className = "heatmap-viewport";
+
+    viewport.tabIndex = 0;
+
+    viewport.setAttribute(
+
+      "aria-label",
+
+      "Zoomable heatmap"
+
+    );
+
+
+
+    img.draggable = false;
+
+
+
+    viewer.replaceChildren(toolbar, hint, viewport);
+
+    viewport.appendChild(img);
+
+
+
+    // Activate or deactivate interaction
+
+    function setActive(value) {
+
+
+
+      active = value;
+
+
+
+      viewport.classList.toggle("active", active);
+
+
+
+      buttons[4].textContent =
+
+        active ? "Done" : "Interact";
+
+
+
+      hint.textContent = active
+
+        ? "Scroll or pinch to zoom. Drag to move. Click Done to return to page scrolling."
+
+        : "Click or tap the heatmap to interact.";
+
+
+
+      if (!active) {
+
+        pointers.clear();
+
+        viewport.classList.remove("dragging");
+
+      }
+
+    }
+
+
+
+    // Centre smaller images and constrain larger images
+
+    function constrainPosition() {
+
+
+
+      const w = baseWidth * zoom;
+
+      const h = baseHeight * zoom;
+
+
+
+      const vw = viewport.clientWidth;
+
+      const vh = viewport.clientHeight;
+
+
+
+      x = w <= vw
+
+        ? (vw - w) / 2
+
+        : Math.min(0, Math.max(vw - w, x));
+
+
+
+      y = h <= vh
+
+        ? (vh - h) / 2
+
+        : Math.min(0, Math.max(vh - h, y));
+
+    }
+
+
+
+    // Update the displayed image
+
+    function updateView() {
+
+
+
+      constrainPosition();
+
+
+
+      img.style.setProperty(
+
+        "width", baseWidth * zoom + "px", "important"
+
+      );
+
+
+
+      img.style.setProperty(
+
+        "height", baseHeight * zoom + "px", "important"
+
+      );
+
+
+
+      img.style.left = x + "px";
+
+      img.style.top = y + "px";
+
+
+
+      zoomLabel.textContent =
+
+        Math.round(zoom * 100) + "%";
+
+
+
+      buttons[0].disabled = zoom <= 1;
+
+      buttons[1].disabled = zoom >= 12;
+
+    }
+
+
+
+    // Fit the complete image into the viewport
+
+    function resetView() {
+
+
+
+      if (!img.naturalWidth || !img.naturalHeight) return;
+
+
+
+      const scale = Math.min(
+
+        viewport.clientWidth / img.naturalWidth,
+
+        viewport.clientHeight / img.naturalHeight
+
+      );
+
+
+
+      baseWidth = img.naturalWidth * scale;
+
+      baseHeight = img.naturalHeight * scale;
+
+
+
+      zoom = 1;
+
+      x = 0;
+
+      y = 0;
+
+
+
+      updateView();
+
+    }
+
+
+
+    // Zoom towards the mouse pointer or pinch centre
+
+    function zoomAt(newZoom, from, to = from) {
+
+
+
+      newZoom = Math.max(1, Math.min(12, newZoom));
+
+
+
+      const ratio = newZoom / zoom;
+
+
+
+      x = to.x - (from.x - x) * ratio;
+
+      y = to.y - (from.y - y) * ratio;
+
+
+
+      zoom = newZoom;
+
+
+
+      updateView();
+
+    }
+
+
+
+    function centre() {
+
+      return {
+
+        x: viewport.clientWidth / 2,
+
+        y: viewport.clientHeight / 2
+
+      };
+
+    }
+
+
+
+    function position(event) {
+
+
+
+      const rect = viewport.getBoundingClientRect();
+
+
+
+      return {
+
+        x: event.clientX - rect.left,
+
+        y: event.clientY - rect.top
+
+      };
+
+    }
+
+
+
+    // Toolbar buttons
+
+    buttons[0].onclick = function () {
+
+      setActive(true);
+
+      zoomAt(zoom / 1.25, centre());
+
+    };
+
+
+
+    buttons[1].onclick = function () {
+
+      setActive(true);
+
+      zoomAt(zoom * 1.25, centre());
+
+    };
+
+
+
+    buttons[2].onclick = resetView;
+
+
+
+    buttons[4].onclick = function () {
+
+      setActive(!active);
+
+    };
+
+
+
+    // Mouse wheel zoom
+
+    viewport.addEventListener("wheel", function (event) {
+
+
+
+      if (!active) return;
+
+
+
+      event.preventDefault();
+
+
+
+      let delta = event.deltaY;
+
+
+
+      if (event.deltaMode === 1) delta *= 16;
+
+      if (event.deltaMode === 2) delta *= viewport.clientHeight;
+
+
+
+      const factor = Math.exp(-delta * 0.002);
+
+
+
+      zoomAt(zoom * factor, position(event));
+
+
+
+    }, { passive: false });
+
+
+
+    // Click or tap to activate
+
+    viewport.addEventListener("click", function () {
+
+      setActive(true);
+
+    });
+
+
+
+    // Mouse dragging and touchscreen gestures
+
+    viewport.addEventListener("pointerdown", function (event) {
+
+
+
+      if (event.pointerType === "mouse") {
+
+        if (event.button !== 0) return;
+
+        setActive(true);
+
+      }
+
+
+
+      if (!active) return;
+
+
+
+      event.preventDefault();
+
+
+
+      viewport.focus({ preventScroll: true });
+
+
+
+      pointers.set(event.pointerId, position(event));
+
+
+
+      viewport.setPointerCapture(event.pointerId);
+
+      viewport.classList.add("dragging");
+
+    });
+
+
+
+    viewport.addEventListener("pointermove", function (event) {
+
+
+
+      if (!pointers.has(event.pointerId)) return;
+
+
+
+      const previous = pointers.get(event.pointerId);
+
+      const current = position(event);
+
+
+
+      const oldPoints = Array.from(pointers.values());
+
+
+
+      pointers.set(event.pointerId, current);
+
+
+
+      const newPoints = Array.from(pointers.values());
+
+
+
+      // One pointer: pan
+
+      if (pointers.size === 1) {
+
+
+
+        x += current.x - previous.x;
+
+        y += current.y - previous.y;
+
+
+
+        updateView();
+
+
+
+      // Two pointers: pinch to zoom and pan
+
+      } else if (pointers.size === 2) {
+
+
+
+        const oldDistance = Math.hypot(
+
+          oldPoints[0].x - oldPoints[1].x,
+
+          oldPoints[0].y - oldPoints[1].y
+
+        );
+
+
+
+        const newDistance = Math.hypot(
+
+          newPoints[0].x - newPoints[1].x,
+
+          newPoints[0].y - newPoints[1].y
+
+        );
+
+
+
+        const oldCentre = {
+
+          x: (oldPoints[0].x + oldPoints[1].x) / 2,
+
+          y: (oldPoints[0].y + oldPoints[1].y) / 2
+
+        };
+
+
+
+        const newCentre = {
+
+          x: (newPoints[0].x + newPoints[1].x) / 2,
+
+          y: (newPoints[0].y + newPoints[1].y) / 2
+
+        };
+
+
+
+        if (oldDistance > 0) {
+
+          zoomAt(
+
+            zoom * newDistance / oldDistance,
+
+            oldCentre,
+
+            newCentre
+
+          );
+
+        }
+
+      }
+
+    });
+
+
+
+    function endPointer(event) {
+
+
+
+      pointers.delete(event.pointerId);
+
+
+
+      if (pointers.size === 0) {
+
+        viewport.classList.remove("dragging");
+
+      }
+
+    }
+
+
+
+    viewport.addEventListener("pointerup", endPointer);
+
+    viewport.addEventListener("pointercancel", endPointer);
+
+    viewport.addEventListener("lostpointercapture", endPointer);
+
+
+
+    // Keyboard navigation
+
+    viewport.addEventListener("keydown", function (event) {
+
+
+
+      if (!active) return;
+
+
+
+      switch (event.key) {
+
+        case "+":
+
+        case "=":
+
+          zoomAt(zoom * 1.25, centre());
+
+          break;
+
+        case "-":
+
+          zoomAt(zoom / 1.25, centre());
+
+          break;
+
+        case "ArrowLeft":
+
+          x += 50;
+
+          break;
+
+        case "ArrowRight":
+
+          x -= 50;
+
+          break;
+
+        case "ArrowUp":
+
+          y += 50;
+
+          break;
+
+        case "ArrowDown":
+
+          y -= 50;
+
+          break;
+
+        default:
+
+          return;
+
+      }
+
+
+
+      event.preventDefault();
+
+      updateView();
+
+    });
+
+
+
+    // Full screen, including fallback for tablets
+
+    function closeExpandedView() {
+
+
+
+      viewer.classList.remove("heatmap-expanded");
+
+
+
+      document.body.classList.remove(
+
+        "heatmap-fullscreen-open"
+
+      );
+
+
+
+      buttons[3].textContent = "Full screen";
+
+    }
+
+
+
+    buttons[3].onclick = async function () {
+
+
+
+      if (document.fullscreenElement === viewer) {
+
+        await document.exitFullscreen();
+
+        return;
+
+      }
+
+
+
+      if (viewer.classList.contains("heatmap-expanded")) {
+
+        closeExpandedView();
+
+        return;
+
+      }
+
+
+
+      setActive(true);
+
+
+
+      if (viewer.requestFullscreen) {
+
+        try {
+
+          await viewer.requestFullscreen();
+
+          return;
+
+        } catch (error) {
+
+          // Use expanded view if native full screen fails
+
+        }
+
+      }
+
+
+
+      viewer.classList.add("heatmap-expanded");
+
+
+
+      document.body.classList.add(
+
+        "heatmap-fullscreen-open"
+
+      );
+
+
+
+      buttons[3].textContent = "Exit full screen";
+
+    };
+
+
+
+    document.addEventListener("fullscreenchange", function () {
+
+
+
+      buttons[3].textContent =
+
+        document.fullscreenElement === viewer
+
+        ? "Exit full screen"
+
+        : "Full screen";
+
+    });
+
+
+
+    // Restore ordinary scrolling when clicking outside
+
+    document.addEventListener("pointerdown", function (event) {
+
+
+
+      if (!viewer.contains(event.target)) {
+
+        setActive(false);
+
+      }
+
+    });
+
+
+
+    // Escape to deactivate or close expanded view
+
+    document.addEventListener("keydown", function (event) {
+
+
+
+      if (event.key === "Escape") {
+
+        closeExpandedView();
+
+        setActive(false);
+
+      }
+
+    });
+
+
+
+    // Initialise the viewer and adapt to screen resizing
+
+    if (img.complete) {
+
+      resetView();
+
+    } else {
+
+      img.addEventListener("load", resetView);
+
+    }
+
+
+
+    new ResizeObserver(resetView).observe(viewport);
+
+
+
+    setActive(false);
+
+
+
+  });
+
+
+
+});
+
+</script>
 
 
 
